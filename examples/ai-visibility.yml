@@ -8,7 +8,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: filmtabela/ai-visibility-check-lite@v1
+      - uses: filmtabela/ai-visibility-check-lite@main
         with:
           url: yourbusiness.com
           min-score: 70
