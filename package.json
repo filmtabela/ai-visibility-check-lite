@@ -1,0 +1,10 @@
+{
+  "name": "ai-visibility-check-lite",
+  "version": "1.0.0",
+  "description": "Free, dependency-free check of how ready a website is to be found and recommended by AI assistants",
+  "license": "AGPL-3.0-or-later",
+  "bin": { "ai-visibility-check": "bin/check.js" },
+  "main": "src/index.js",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node test/run.js" }
+}
