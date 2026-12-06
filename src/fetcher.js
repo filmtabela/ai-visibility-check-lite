@@ -6,7 +6,8 @@
 const dns = require('dns').promises;
 const net = require('net');
 
-const UA = 'AIVisibilityCheckLite/1.0 (+https://ftech.co.in)';
+const { SITE_URL } = require('./config');
+const UA = `AIVisibilityCheckLite/1.0 (+${SITE_URL})`;
 const MAX_BYTES = 1.5 * 1024 * 1024;
 const TIMEOUT_MS = 8000;
 

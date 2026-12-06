@@ -30,6 +30,30 @@ const result = await checkSite('yourbusiness.com');
 console.log(result.score, result.band);
 ```
 
+## Use it as a GitHub Action
+
+Check your site every week, and fail the build if the score drops. Add this file to your own repo as `.github/workflows/ai-visibility.yml`:
+
+```yaml
+name: AI visibility
+on:
+  schedule:
+    - cron: '0 6 * * 1'   # every Monday
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: filmtabela/ai-visibility-check-lite@v1
+        with:
+          url: yourbusiness.com
+          min-score: 70
+```
+
+The full report appears on the run page, with advice for every check that did not pass. Leave out `min-score` to only report. The step also gives you `score` and `band` as outputs.
+
+From the command line, `--min-score 70` does the same: it exits with code 1 when the score is lower.
+
 ## What it checks (100 points)
 
 | Area | Points |

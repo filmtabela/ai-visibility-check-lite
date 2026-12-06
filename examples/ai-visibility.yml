@@ -1,0 +1,14 @@
+# Copy this file to .github/workflows/ai-visibility.yml in your own repo.
+name: AI visibility
+on:
+  schedule:
+    - cron: '0 6 * * 1'   # every Monday
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: filmtabela/ai-visibility-check-lite@v1
+        with:
+          url: yourbusiness.com
+          min-score: 70

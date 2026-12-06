@@ -1,0 +1,35 @@
+name: 'AI Visibility Check'
+description: 'Free check of how ready your website is to be found and recommended by AI assistants. Fails the build below a score you choose.'
+author: 'FortuneTech'
+branding:
+  icon: 'search'
+  color: 'blue'
+inputs:
+  url:
+    description: 'The website to check, for example example.com'
+    required: true
+  min-score:
+    description: 'Fail the step if the score is below this number (0-100). Leave empty to only report.'
+    required: false
+    default: ''
+outputs:
+  score:
+    description: 'The score out of 100'
+    value: ${{ steps.check.outputs.score }}
+  band:
+    description: 'The score band, for example Good or Needs work'
+    value: ${{ steps.check.outputs.band }}
+runs:
+  using: 'composite'
+  steps:
+    - id: check
+      shell: bash
+      env:
+        AIVC_URL: ${{ inputs.url }}
+        AIVC_MIN: ${{ inputs.min-score }}
+      run: |
+        if [ -n "$AIVC_MIN" ]; then
+          node "${{ github.action_path }}/bin/check.js" "$AIVC_URL" --min-score "$AIVC_MIN"
+        else
+          node "${{ github.action_path }}/bin/check.js" "$AIVC_URL"
+        fi
