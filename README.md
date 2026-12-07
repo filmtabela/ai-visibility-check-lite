@@ -8,6 +8,28 @@ This tool reads your public homepage, `robots.txt`, `sitemap.xml` and `llms.txt`
 
 **Prefer a web page?** Use the free hosted version at [check.ftech.co.in](https://check.ftech.co.in) (English, Spanish, Portuguese, Arabic and Chinese).
 
+## Quick start
+
+```
+git clone https://github.com/filmtabela/ai-visibility-check-lite
+cd ai-visibility-check-lite
+node bin/check.js yourbusiness.com
+```
+
+Example output:
+
+```
+AI visibility check: https://example.com/
+Score: 62/100  (Partly ready)
+
+[PASS] ChatGPT search may read your site (OAI-SearchBot)  6/6
+[FAIL] Sitemap found  0/8
+       -> Add a sitemap.xml and list it in robots.txt so crawlers can find all your pages.
+[PART] Clear page title  3/6
+       -> Give the homepage a title of 10-70 characters that says what you do and where.
+...
+```
+
 ## Run it
 
 You need [Node.js](https://nodejs.org) 18 or newer. There is nothing to install.
@@ -68,9 +90,26 @@ From the command line, `--min-score 70` does the same: it exits with code 1 when
 
 AI **training** crawlers (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended) are reported but **not scored**. Blocking them is a legitimate choice and does not stop AI search from finding you.
 
+## Reading the score
+
+| Score | Band | Meaning |
+|---|---|---|
+| 80 to 100 | Strong | AI assistants can read and describe your site. Fix the remaining items when convenient. |
+| 55 to 79 | Partly ready | The basics work, but gaps make you harder to recommend. |
+| 0 to 54 | Hard for AI to find | Fix the failed checks first, starting with the ones worth the most points. |
+
+Exit codes: `0` success, `1` the site could not be checked or the score is below `--min-score`, `2` wrong usage.
+
 ## What it does not do
 
 It measures readiness for AI search. It does **not** ask ChatGPT or any other AI about your business, so it cannot tell you what an AI currently says. Use the check as a starting point, then ask the assistants directly.
+
+## Limits
+
+- It reads the homepage only, not every page of your site.
+- It does not run JavaScript. If your text only appears after scripts run, the "Readable text" check will tell you, because most AI crawlers cannot see it either.
+- Each request is capped at 8 seconds and 1.5 MB.
+- Sites that block automated requests (for example with a bot-protection page) may return an error instead of a score. That is a limit of the check, not a verdict on your site.
 
 ## Safety
 
@@ -87,6 +126,10 @@ The tests use fixtures and need no internet connection.
 ## Want it fixed, not just measured?
 
 A score tells you what is wrong. [FortuneTech](https://ftech.co.in) fixes it for you: structured data, crawler access, content AI can read, and ongoing monitoring. Email hello@ftech.co.in.
+
+## Contributing
+
+Issues and pull requests are welcome. Keep the tool dependency-free, add a test in `test/run.js` for every change to a check, and run `node test/run.js` before you open a pull request.
 
 ## Licence
 
